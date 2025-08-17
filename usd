@@ -1,0 +1,19 @@
+import requests
+
+def convert_currency(amount, from_currency, to_currency):
+    url = f"https://api.frankfurter.dev/v1/latest?amount={amount}&from={from_currency}&to={to_currency}"
+    response = requests.get(url)
+    
+    if response.status_code == 200:
+        data = response.json()
+        return data["rates"][to_currency]
+    else:
+        return "Error fetching rates"
+
+# Example: Convert 10 USD to INR
+amount = 10
+from_currency = "USD"
+to_currency = "INR"
+
+result = convert_currency(amount, from_currency, to_currency)
+print(f"{amount} {from_currency} = {result} {to_currency}")
